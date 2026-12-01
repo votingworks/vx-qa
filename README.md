@@ -104,8 +104,8 @@ If `pnpm install` returns a `ERR_PNPM_INVALID_WORKSPACE_CONFIGURATION` you may n
 ## Development
 
 ```bash
-# Build
-pnpm build
+# Lint and type check
+pnpm lint
 
 # Run tests
 pnpm test

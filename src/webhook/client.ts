@@ -10,7 +10,7 @@ import { errorMessage } from '../utils/errors.ts';
 const ANSI_REGEX = /\u001B\[[0-9;]*[a-zA-Z]/gu;
 
 function stripAnsi(text: string): string {
-  return text.replace(ANSI_REGEX, '');
+  return text.replaceAll(ANSI_REGEX, '');
 }
 
 export async function sendWebhookUpdate(

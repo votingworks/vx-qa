@@ -55,9 +55,6 @@ jobs:
     steps:
       - checkout-and-install
       - run:
-          name: Build
-          command: pnpm build
-      - run:
           name: Lint
           command: pnpm lint
       - run:
@@ -82,9 +79,6 @@ jobs:
         default: ''
     steps:
       - checkout-and-install
-      - run:
-          name: Build
-          command: pnpm build
       - run:
           name: Install Playwright Browsers
           command: |
@@ -134,9 +128,6 @@ jobs:
     resource_class: xlarge
     steps:
       - checkout-and-install
-      - run:
-          name: Build
-          command: pnpm build
       - run:
           name: Install Playwright Browsers
           command: |

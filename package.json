@@ -17,10 +17,9 @@
   "type": "module",
   "main": "src/index.ts",
   "scripts": {
-    "build": "tsc",
     "start": "node src/index.ts",
-    "lint": "oxfmt --check && oxlint --type-aware",
-    "lint:fix": "oxfmt && oxlint --type-aware --fix",
+    "lint": "oxfmt --check && oxlint --type-aware --type-check",
+    "lint:fix": "oxfmt && oxlint --type-aware --type-check --fix",
     "test": "vitest",
     "test:coverage": "vitest --coverage",
     "prepare": "husky"
@@ -47,8 +46,8 @@
     "jest-image-snapshot": "^6.5.1",
     "lint-staged": "^16.2.7",
     "oxfmt": "^0.68.0",
-    "oxlint": "^1.83.0",
-    "oxlint-tsgolint": "^7.0.2001",
+    "oxlint": "^1.96.0",
+    "tsrs": "7.1.0-beta.tsrs7",
     "typescript": "^7.0.2",
     "vitest": "^4.0.16"
   },
