@@ -534,7 +534,6 @@ async function scanBallot(
     await page.waitForTimeout(1000);
     await scannerController.insertSheet(sheetPdfPath);
 
-    // The processing screen can be skipped entirely when the scanner rejects a sheet quickly.
     await getMainContent(page)
       .getByText('Insert Your Ballot')
       .first()
