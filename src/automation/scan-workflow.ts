@@ -12,6 +12,7 @@ import {
 import {
   toggleDevDock,
   clickButtonWithDebug,
+  getMainContent,
   waitForTextInApp,
   waitForTextInAppWithDebug,
 } from './browser.ts';
@@ -533,8 +534,10 @@ async function scanBallot(
     await page.waitForTimeout(1000);
     await scannerController.insertSheet(sheetPdfPath);
 
-    // Wait for scan to process
-    await waitForTextInApp(page, 'Please wait…');
+    await getMainContent(page)
+      .getByText('Insert Your Ballot')
+      .first()
+      .waitFor({ state: 'hidden', timeout: 10000 });
     try {
       await page.getByText('Please wait…').waitFor({ state: 'hidden', timeout: 30000 });
     } catch (error) {
